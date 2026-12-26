@@ -1,0 +1,21 @@
+{
+  "name": "logovec",
+  "version": "0.1.0",
+  "description": "Vectorize logos and raster graphics with the Logovec API: print-ready SVG, PDF and AI files with Pantone spot colors, right from Claude Code.",
+  "author": {
+    "name": "Logovec"
+  },
+  "homepage": "https://logovec.com",
+  "repository": "https://github.com/zoobag/logovec-claude-code",
+  "license": "MIT",
+  "keywords": [
+    "vectorize",
+    "vector",
+    "logo",
+    "svg",
+    "pdf",
+    "pantone",
+    "spot colors",
+    "print"
+  ]
+}

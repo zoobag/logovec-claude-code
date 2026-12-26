@@ -1,0 +1,14 @@
+{
+  "name": "logovec",
+  "owner": {
+    "name": "Logovec"
+  },
+  "description": "Logovec plugins for Claude Code: vectorize logos and graphics into print-ready SVG, PDF and AI files.",
+  "plugins": [
+    {
+      "name": "logovec",
+      "source": "./",
+      "description": "Vectorize logos and raster graphics with the Logovec API: SVG, PDF and AI with Pantone spot colors."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Prüft das Plugin bei jedem Push und Pull Request. Gilt nur im öffentlichen Repository; im
+# Hauptrepository von Logovec liegt die Datei in einem Unterordner und prüft ein eigener Workflow
+# dasselbe
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+        # 3.9 wie das python3 von macOS, dazu ein aktuelles Python
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      # Das Skript braucht nur die Standardbibliothek, die Tests nur pytest
+      - run: uvx --python ${{ matrix.python }} pytest -q tests
+
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uvx ruff@0.16.10 check .
+      - run: uvx ruff@0.16.10 format --check .
+      - run: uvx --python 3.13 --with pytest mypy@2.4.0 --strict skills tests
+      # mypy 2 prüft nur ab 3.10; ein älteres mypy unter 3.9 findet Aufrufe aus neuerer
+      # Standardbibliothek auch in Pfaden, die kein Test durchläuft
+      - run: uvx --python 3.9 --with pytest mypy --strict --python-version 3.9 skills tests
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Fest eingestellt wie ruff und mypy; eine neue Version bewusst anheben
+      - run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate . --strict
+      - run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate .claude-plugin/marketplace.json --strict

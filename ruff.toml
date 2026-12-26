@@ -1,0 +1,10 @@
+# Ruff für das Claude-Code-Plugin: dieselben Regeln wie im Hauptrepository von Logovec, hier
+# ausgeschrieben, weil der Ordner auch allein als öffentliches Repository läuft. Ziel ist
+# Python 3.9, weil das Skript mit dem python3 von macOS laufen soll
+line-length = 100
+target-version = "py39"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# Deutsche Texte nutzen Gedankenstrich, Malzeichen und typografische Anführungszeichen
+ignore = ["RUF001", "RUF002", "RUF003"]
